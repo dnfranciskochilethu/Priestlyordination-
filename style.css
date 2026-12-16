@@ -1,0 +1,883 @@
+/* =========================================================
+   Syro-Malabar Priestly Ordination Theme (v3 - Animated & Graphics)
+   Palette: Dusty Purple (#6B587C), Charcoal (#2C2830), Gold (#F3BF4C)
+   Controls: 4-Corner Rounded Toggle Buttons & Golden Frames
+   ========================================================= */
+:root {
+  --color-dusty-purple: #6B587C;
+  --color-purple-dark: #4E3E5C;
+  --color-charcoal: #2C2830;
+  --color-gold: #F3BF4C;
+  --color-gold-light: #FCE29C;
+  --color-gold-deep: #B58319;
+
+  --color-bg-ivory: #FAF8FB;
+  --color-surface-tint: #F2EEF5;
+  --color-white: #FFFFFF;
+  --color-text-muted: #5A5361;
+
+  --font-ml: 'Anek Malayalam', sans-serif;
+  --font-en-display: 'Cinzel', serif;
+  --font-en-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-en-sans: 'Plus Jakarta Sans', sans-serif;
+
+  /* 4-Corner Rounded Radius Tokens */
+  --radius-card: 18px;
+  --radius-frame: 16px;
+  --radius-btn: 14px;
+  --radius-chip: 12px;
+
+  --shadow-soft: 0 12px 32px rgba(44, 40, 48, 0.09);
+  --shadow-gold: 0 8px 24px rgba(181, 131, 25, 0.24);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-ml);
+  font-variation-settings: "wdth" 100;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.lang-en {
+  font-family: var(--font-en-sans);
+  font-variation-settings: normal;
+  line-height: 1.65;
+}
+
+.container {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Icons */
+.ui-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.ui-icon-sm {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Ambient Golden Particles */
+.ambient-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.ambient-particles span {
+  position: absolute;
+  color: var(--color-gold);
+  opacity: 0.24;
+  font-size: 14px;
+  animation: driftParticle 12s infinite ease-in-out;
+}
+
+.ambient-particles span:nth-child(1) { top: 14%; left: 8%; animation-delay: 0s; }
+.ambient-particles span:nth-child(2) { top: 28%; right: 10%; animation-delay: 2s; font-size: 18px; }
+.ambient-particles span:nth-child(3) { top: 52%; left: 6%; animation-delay: 4s; }
+.ambient-particles span:nth-child(4) { top: 68%; right: 7%; animation-delay: 1.5s; }
+.ambient-particles span:nth-child(5) { top: 84%; left: 12%; animation-delay: 3.5s; font-size: 16px; }
+.ambient-particles span:nth-child(6) { top: 42%; right: 14%; animation-delay: 5s; }
+
+@keyframes driftParticle {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.18; }
+  50% { transform: translateY(-16px) scale(1.25); opacity: 0.45; }
+}
+
+/* Top Bar with 4-Corner Rounded Toggle Buttons */
+.top-bar {
+  background-color: rgba(44, 40, 48, 0.96);
+  backdrop-filter: blur(8px);
+  color: var(--color-bg-ivory);
+  border-bottom: 1.5px solid rgba(243, 191, 76, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.top-bar-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.syriac-motto {
+  font-size: 0.96rem;
+  color: var(--color-gold);
+  font-weight: 600;
+  font-variation-settings: "wdth" 90;
+}
+
+body.lang-en .syriac-motto {
+  font-family: var(--font-en-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+/* 4-Corner Rounded Language Toggle Switch */
+.lang-switch {
+  display: inline-flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-btn);
+  padding: 4px;
+  border: 1.5px solid rgba(243, 191, 76, 0.45);
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--color-bg-ivory);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lang-btn:hover {
+  background: rgba(243, 191, 76, 0.16);
+}
+
+.lang-btn.active {
+  background: linear-gradient(135deg, var(--color-gold), #FAD275);
+  color: var(--color-charcoal);
+  box-shadow: 0 3px 10px rgba(243, 191, 76, 0.35);
+}
+
+/* Hero Cover Section */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 58px);
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at 50% 24%, rgba(107, 88, 124, 0.94), rgba(44, 40, 48, 0.98)),
+              linear-gradient(160deg, var(--color-charcoal) 0%, var(--color-dusty-purple) 100%);
+  color: var(--color-white);
+  text-align: center;
+  padding: 44px 0 58px;
+  border-bottom: 4px solid var(--color-gold);
+  overflow: hidden;
+}
+
+/* Animated Sacred Holy Qurbana Background Graphic */
+.qurbana-bg-symbol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%);
+  pointer-events: none;
+  z-index: 1;
+  animation: qurbanaGlow 6s infinite ease-in-out;
+}
+
+.qurbana-halo-ring {
+  transform-origin: 210px 145px;
+  animation: slowSpin 38s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes qurbanaGlow {
+  0%, 100% { opacity: 0.82; transform: translate(-50%, -48%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -48%) scale(1.03); }
+}
+
+.float-slow {
+  animation: floatGentle 4s infinite ease-in-out;
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.cross-emblem {
+  margin: 0 auto 10px;
+  display: inline-flex;
+  filter: drop-shadow(0 4px 14px rgba(243, 191, 76, 0.35));
+}
+
+.eyebrow {
+  color: var(--color-gold);
+  font-size: 0.98rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 90;
+  margin-bottom: 8px;
+}
+
+body.lang-en .eyebrow {
+  font-family: var(--font-en-sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.hero-title {
+  font-family: var(--font-ml);
+  font-variation-settings: "wdth" 88;
+  font-size: clamp(1.65rem, 4.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-white);
+  max-width: 720px;
+  margin: 0 auto 24px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+}
+
+body.lang-en .hero-title {
+  font-family: var(--font-en-display);
+  letter-spacing: 0.03em;
+  line-height: 1.28;
+}
+
+/* 4-Corner Rounded Golden Frame for Deacon Hero Photo */
+.deacon-portrait-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.golden-hero-frame {
+  width: 196px;
+  height: 218px;
+  border-radius: 24px;
+  padding: 6px;
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light), var(--color-gold-deep), var(--color-gold));
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42), 0 0 0 2px rgba(243, 191, 76, 0.4);
+  transition: transform 0.35s ease;
+}
+
+.golden-hero-frame:hover {
+  transform: scale(1.03);
+}
+
+.golden-hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 18px;
+  display: block;
+  background-color: var(--color-charcoal);
+}
+
+.portrait-badge {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-charcoal);
+  color: var(--color-gold);
+  border: 2px solid var(--color-gold);
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" 90;
+  padding: 4px 16px;
+  border-radius: var(--radius-chip);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.deacon-name {
+  font-family: var(--font-ml);
+  font-variation-settings: "wdth" 90;
+  font-size: clamp(1.55rem, 3.8vw, 2.2rem);
+  font-weight: 700;
+  color: var(--color-gold);
+  margin-bottom: 14px;
+}
+
+body.lang-en .deacon-name {
+  font-family: var(--font-en-serif);
+  font-size: clamp(1.8rem, 4.2vw, 2.45rem);
+}
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.hero-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(44, 40, 48, 0.84);
+  border: 1.5px solid var(--color-gold);
+  color: var(--color-bg-ivory);
+  padding: 7px 16px;
+  border-radius: var(--radius-chip);
+  font-size: 0.98rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 92;
+}
+
+.hero-meta-chip .ui-icon {
+  color: var(--color-gold);
+}
+
+.hero-venue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  color: #F2EEF5;
+  font-weight: 500;
+  font-variation-settings: "wdth" 92;
+}
+
+.hero-venue .ui-icon {
+  color: var(--color-gold);
+}
+
+/* 4-Corner Rounded Touch to Open Button */
+.open-invite-wrap {
+  margin-top: 28px;
+}
+
+.btn-open-invite {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--color-gold), #FAD275);
+  color: var(--color-charcoal);
+  border: 2px solid var(--color-gold-light);
+  border-radius: var(--radius-btn);
+  padding: 14px 28px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" 92;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  animation: pulseGold 2.4s infinite;
+  transition: transform 0.2s ease;
+}
+
+.btn-open-invite:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), 0 0 0 0 rgba(243, 191, 76, 0.55); }
+  50% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), 0 0 0 12px rgba(243, 191, 76, 0); }
+}
+
+/* Opened Invitation Section & Scroll Animations */
+.invitation-details.is-collapsed {
+  display: none;
+}
+
+.invitation-details.is-revealed {
+  display: block;
+  animation: fadeSlideUp 0.6s ease forwards;
+}
+
+.reveal-on-load {
+  animation: fadeSlideUp 0.7s ease both;
+}
+
+.reveal-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sections */
+.section {
+  padding: 40px 0;
+}
+
+.golden-border-card {
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft), var(--shadow-gold);
+}
+
+/* Scripture Card */
+.scripture-card {
+  background: var(--color-white);
+  border-top: 5px solid var(--color-gold);
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.section-icon-badge {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 16px;
+  border-radius: var(--radius-chip);
+  background: var(--color-surface-tint);
+  border: 1.5px solid var(--color-gold);
+  color: var(--color-dusty-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scripture-quote {
+  font-family: var(--font-ml);
+  font-variation-settings: "wdth" 100;
+  font-size: clamp(1.08rem, 2.4vw, 1.24rem);
+  color: var(--color-charcoal);
+  line-height: 1.85;
+  max-width: 720px;
+  margin: 0 auto 14px;
+}
+
+body.lang-en .scripture-quote {
+  font-family: var(--font-en-serif);
+  font-style: italic;
+  font-size: 1.34rem;
+  line-height: 1.65;
+}
+
+.scripture-ref {
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--color-dusty-purple);
+  font-size: 1.04rem;
+}
+
+/* Invitation Card */
+.invitation-section {
+  padding-top: 6px;
+}
+
+.invitation-card {
+  background: var(--color-surface-tint);
+  padding: 34px 30px;
+}
+
+.heading-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 8px;
+  border-bottom: 2.5px solid var(--color-gold);
+}
+
+.mini-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--color-dusty-purple);
+  color: var(--color-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-heading {
+  font-family: var(--font-ml);
+  font-variation-settings: "wdth" 88;
+  color: var(--color-dusty-purple);
+  font-size: 1.46rem;
+  font-weight: 700;
+}
+
+body.lang-en .section-heading {
+  font-family: var(--font-en-display);
+}
+
+.salutation {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--color-dusty-purple);
+  margin-bottom: 12px;
+}
+
+.invitation-body {
+  font-family: var(--font-ml);
+  font-variation-settings: "wdth" 100;
+  font-size: 1.1rem;
+  color: var(--color-charcoal);
+  margin-bottom: 16px;
+}
+
+body.lang-en .invitation-body {
+  font-family: var(--font-en-sans);
+  font-size: 1.05rem;
+}
+
+.invitation-body:last-child {
+  margin-bottom: 0;
+}
+
+.invitation-body strong {
+  color: var(--color-purple-dark);
+  font-weight: 700;
+}
+
+/* Bishop & Church Two-Column Cards with 4-Corner Rounded Golden Frames */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.profile-card {
+  background: var(--color-white);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-3px);
+}
+
+.golden-photo-frame {
+  width: 100%;
+  height: 245px;
+  padding: 5px;
+  border-radius: var(--radius-frame);
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light), var(--color-gold-deep));
+  box-shadow: 0 6px 18px rgba(181, 131, 25, 0.24);
+  overflow: hidden;
+  display: block;
+}
+
+.golden-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 11px;
+  display: block;
+  background-color: var(--color-charcoal);
+  transition: transform 0.35s ease;
+}
+
+.church-map-link:hover img {
+  transform: scale(1.04);
+}
+
+.card-body {
+  padding: 18px 6px 6px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  background: var(--color-surface-tint);
+  color: var(--color-dusty-purple);
+  border: 1px solid rgba(243, 191, 76, 0.7);
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" 90;
+  padding: 4px 12px;
+  border-radius: var(--radius-chip);
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-family: var(--font-ml);
+  font-variation-settings: "wdth" 88;
+  font-size: 1.26rem;
+  font-weight: 700;
+  color: var(--color-charcoal);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+body.lang-en .card-title {
+  font-family: var(--font-en-serif);
+  font-size: 1.42rem;
+}
+
+.card-subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.98rem;
+  margin-bottom: 16px;
+}
+
+/* 4-Corner Rounded Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-variation-settings: "wdth" 92;
+  font-size: 0.96rem;
+  padding: 12px 22px;
+  border-radius: var(--radius-btn);
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-nav-full {
+  width: 100%;
+  margin-top: auto;
+  border: 1.5px solid var(--color-gold);
+}
+
+.btn-primary {
+  background-color: var(--color-dusty-purple);
+  color: var(--color-white);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-purple-dark);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--color-gold), #FAD275);
+  color: var(--color-charcoal);
+}
+
+.btn-gold:hover {
+  box-shadow: 0 6px 18px rgba(243, 191, 76, 0.35);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-bg-ivory);
+  border: 1.5px solid var(--color-gold);
+}
+
+.btn-outline-light:hover {
+  background: rgba(243, 191, 76, 0.16);
+}
+
+/* Countdown Box */
+.countdown-box {
+  background: linear-gradient(145deg, var(--color-charcoal), #382F40);
+  color: var(--color-white);
+  border-radius: var(--radius-card);
+  padding: 36px 24px;
+  text-align: center;
+  border: 2px solid var(--color-gold);
+  box-shadow: var(--shadow-soft);
+}
+
+.countdown-title-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--color-gold);
+  margin-bottom: 22px;
+}
+
+.countdown-heading {
+  font-family: var(--font-ml);
+  font-variation-settings: "wdth" 88;
+  color: var(--color-gold);
+  font-size: 1.4rem;
+}
+
+body.lang-en .countdown-heading {
+  font-family: var(--font-en-display);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(64px, 110px));
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.time-unit {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(243, 191, 76, 0.45);
+  border-radius: var(--radius-btn);
+  padding: 14px 8px;
+}
+
+.time-val {
+  display: block;
+  font-family: var(--font-en-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  line-height: 1.2;
+}
+
+.time-lbl {
+  font-size: 0.88rem;
+  color: var(--color-bg-ivory);
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* Bottom Deacon 2-Photo Gallery */
+.bottom-gallery-section {
+  padding-top: 12px;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.gallery-card {
+  background: var(--color-white);
+  padding: 12px;
+  transition: transform 0.25s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-3px);
+}
+
+.gallery-frame {
+  height: 290px;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--color-charcoal);
+  color: var(--color-bg-ivory);
+  text-align: center;
+  padding: 32px 20px 88px;
+  border-top: 3px solid var(--color-gold);
+}
+
+.footer-prayer {
+  color: var(--color-gold);
+  font-weight: 600;
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+
+.footer-sub {
+  font-size: 0.92rem;
+  color: rgba(250, 248, 251, 0.8);
+}
+
+/* Floating 4-Corner Rounded Music Toggle Button */
+.music-widget {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+}
+
+.music-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-charcoal);
+  color: var(--color-gold);
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius-btn);
+  padding: 11px 18px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.music-btn:hover {
+  transform: translateY(-2px);
+}
+
+.music-btn.playing {
+  background-color: var(--color-dusty-purple);
+  color: var(--color-white);
+}
+
+.music-btn.playing .music-note-icon {
+  animation: noteBounce 1s infinite ease-in-out;
+}
+
+@keyframes noteBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (max-width: 680px) {
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+  .scripture-card,
+  .invitation-card {
+    padding: 24px 18px;
+  }
+  .countdown-grid {
+    gap: 8px;
+  }
+  .gallery-frame {
+    height: 260px;
+  }
+}
+
+/* Enhanced Hero Portrait Styling for Transparent PNG Cutout */
+.golden-hero-frame img {
+  background: radial-gradient(circle at 50% 35%, #4E3E5C 0%, #2C2830 85%);
+}
